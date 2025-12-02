@@ -24,7 +24,7 @@ class World:
                 elif tile == 2:
                     self.tile_list.append((snow_img, pygame.Rect(x, y, TILE_SIZE, TILE_SIZE)))
                 elif tile == 3:
-                    self.enemy_group.add(Enemy(x, y + 15))
+                    self.enemy_group.add(Enemy(x, y))
                 elif tile == 4:
                     self.platform_group.add(Platform(x, y, 1, 0))
                 elif tile == 5:

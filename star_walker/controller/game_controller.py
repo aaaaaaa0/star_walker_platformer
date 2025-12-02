@@ -10,7 +10,7 @@ world_data = [
     [9, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
     [1, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 1],
-    [1, 2, 0, 0, 7, 0, 0, 7, 0, 0, 0, 7, 0, 3, 0, 0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0, 1],
+    [1, 2, 0, 0, 7, 0, 0, 7, 0, 3, 0, 7, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0, 1],
     [1, 0, 0, 5, 0, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1],
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 5, 5, 5, 0, 0, 1],
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1],
@@ -39,7 +39,7 @@ class GameController:
         self.renderer = Renderer()
         self.main_menu = True
 
-        # Добавляем стартовую звезду для счёта
+        #добавление стартовой звезды  для счёта
         from model.entities import Star
         self.world.star_group.add(Star(TILE_SIZE//2, TILE_SIZE//2))
 
@@ -77,30 +77,3 @@ class GameController:
                     self.reset()
 
             pygame.display.flip()
-
-    """
-    def run(self):
-        while True:
-            self.clock.tick(FPS)
-
-            resize = InputHandler.handle_events()
-            if resize:
-                self.screen = pygame.display.set_mode(resize, pygame.RESIZABLE)
-
-            restart = self.renderer.draw(self.screen, self.world, self.player, self.state, self.main_menu)
-
-            if self.main_menu:
-                if self.renderer.start_btn.draw(self.renderer.game_surface, lambda p: p):
-                    self.main_menu = False
-                if self.renderer.exit_btn.draw(self.renderer.game_surface, lambda p: p):
-                    pygame.quit()
-                    exit()
-            else:
-                if self.state.game_over == 0:
-                    self.world.update()
-                    self.player.update(self.world, self.state)
-                elif restart:
-                    self.reset()
-
-            pygame.display.flip()
-        """

@@ -4,7 +4,7 @@ from config.settings import *
 class Enemy(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
-        self.image = pygame.transform.scale(load_image("enemy.png"), (40, 60))
+        self.image = pygame.transform.scale(load_image("enemy.png"), (65,60))
         self.rect = self.image.get_rect(topleft=(x, y))
         self.move_direction = 1
         self.move_counter = 0

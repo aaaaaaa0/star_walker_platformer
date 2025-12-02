@@ -1,4 +1,3 @@
-# view/renderer.py
 import pygame
 from config.settings import *
 from view.ui import draw_text, Button
@@ -48,7 +47,7 @@ class Renderer:
                 draw_text(self.game_surface, text, self.font_big, color, (VIRTUAL_WIDTH // 2) - 200, VIRTUAL_HEIGHT // 3 + 50)
                 restart_clicked = self.restart_btn.draw(self.game_surface, screen_size)
 
-        # Масштабируем и выводим на экран
+        # Масштабирование и вывод на экран
         scaled = pygame.transform.scale(self.game_surface, screen_size)
         screen.blit(scaled, (0, 0))
 
