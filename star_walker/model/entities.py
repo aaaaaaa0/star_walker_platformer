@@ -4,7 +4,8 @@ from config.settings import *
 class Enemy(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
-        self.image = pygame.transform.scale(load_image("enemy.png"), (65,60))
+        img = load_image("enemy.png")
+        self.image = pygame.transform.scale(img, (45,45))
         self.rect = self.image.get_rect(topleft=(x, y))
         self.move_direction = 1
         self.move_counter = 0
@@ -12,7 +13,7 @@ class Enemy(pygame.sprite.Sprite):
     def update(self):
         self.rect.x += self.move_direction
         self.move_counter += 1
-        if abs(self.move_counter) > 50:
+        if abs(self.move_counter) > 12:
             self.move_direction *= -1
             self.move_counter *= -1
 
@@ -38,7 +39,8 @@ class Platform(pygame.sprite.Sprite):
 class Star(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
-        self.image = pygame.transform.scale(load_image("star.png"), (TILE_SIZE//2, TILE_SIZE//2))
+        img = load_image("star.png")
+        self.image = pygame.transform.scale(img, (TILE_SIZE//2, TILE_SIZE//2))
         self.rect = self.image.get_rect(center=(x, y))
 
 class Water(pygame.sprite.Sprite):

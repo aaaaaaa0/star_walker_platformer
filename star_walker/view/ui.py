@@ -10,7 +10,6 @@ class Button:
     def draw(self, surface, screen_size):
         action = False
         pos = pygame.mouse.get_pos()
-        # Перевод мыши в виртуальные координаты
         virtual_pos = (
             pos[0] * VIRTUAL_WIDTH / screen_size[0],
             pos[1] * VIRTUAL_HEIGHT / screen_size[1]
@@ -21,8 +20,8 @@ class Button:
                 self.clicked = True
         if pygame.mouse.get_pressed()[0] == 0:
             self.clicked = False
-        # Отрисовка на виртуальной поверхности по виртуальным координатам
-        surface.blit(self.image, self.rect)
+
+        surface.blit(self.image, self.rect) # отрисовка на виртуальной поверхности по виртуальным координатам
         return action
 
 def draw_text(surface, text, font, color, x, y):

@@ -7,7 +7,7 @@ class Player(pygame.sprite.Sprite):
         self.reset(x, y)
 
     def reset(self, x, y):
-        self.images_right = [pygame.transform.scale(load_image(f"c{i}.png"), (40, 80)) for i in range(1, 5)]
+        self.images_right = [pygame.transform.scale(load_image(f"c{i}.png"), (45, 70)) for i in range(1, 5)]
         self.images_left = [pygame.transform.flip(img, True, False) for img in self.images_right]
         self.dead_image = load_image("ghost.png")
         self.index = 0
@@ -31,7 +31,7 @@ class Player(pygame.sprite.Sprite):
         dx = dy = 0
         key = pygame.key.get_pressed()
 
-        # Управление
+        # управление
         if key[pygame.K_SPACE] and not self.jumped and not self.in_air:
             load_sound("jump.mp3").play()
             self.vel_y = -15
@@ -51,18 +51,17 @@ class Player(pygame.sprite.Sprite):
             self.counter = 0
             self.index = 0
 
-        # Анимация ходьбы
         if self.counter > 5:
             self.counter = 0
             self.index = (self.index + 1) % 4
             self.image = self.images_right[self.index] if self.direction > 0 else self.images_left[self.index]
 
-        # Гравитация
+        # гравитация
         self.vel_y += 1
         if self.vel_y > 10: self.vel_y = 10
         dy += self.vel_y
 
-        # Коллизии с тайлами и платформами
+        #взаимодействие с тайлами и платформами
         self.in_air = True
         for tile in world.tile_list:
             if tile[1].colliderect(self.rect.x + dx, self.rect.y, self.width, self.height):
@@ -76,7 +75,6 @@ class Player(pygame.sprite.Sprite):
                     self.vel_y = 0
                     self.in_air = False
 
-        # Движущиеся платформы
         for platform in world.platform_group:
             if platform.rect.colliderect(self.rect.x + dx, self.rect.y, self.width, self.height):
                 dx = 0
@@ -87,7 +85,6 @@ class Player(pygame.sprite.Sprite):
                     self.in_air = False
                     self.rect.x += platform.move_direction * platform.move_x
 
-        # Проверка смерти/победы
         if pygame.sprite.spritecollide(self, world.enemy_group, False) or \
            pygame.sprite.spritecollide(self, world.water_group, False):
             game_state.end_game(-1)
@@ -101,13 +98,12 @@ class Player(pygame.sprite.Sprite):
             game_state.add_score()
             load_sound("star.mp3").play()
 
-        # Применение движения
+        # применение движения
         self.rect.x += dx
         self.rect.y += dy
 
-        # Game Over анимация
         if game_state.game_over == -1:
             self.image = self.dead_image
-            self.rect.y += 5
+            self.rect.y +=5
         elif game_state.game_over == 1:
             self.image = self.images_right[0]

@@ -3,7 +3,7 @@ from utils.records import save_score, get_high_score
 class GameState:
     def __init__(self):
         self.score = 0
-        self.game_over = 0  # 0: игра идёт, -1: проиграл, 1: выиграл
+        self.game_over = 0  # 0 игра идёт, -1 проиграл, 1 выиграл
         self.high_score = get_high_score()
 
     def add_score(self, value=1):
